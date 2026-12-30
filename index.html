@@ -15,6 +15,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 syst
 main, header, footer { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 header { display: flex; align-items: center; gap: 10px; padding-top: 24px; font: 600 18px "Space Grotesk", sans-serif; }
 header::before { content: ""; width: 13px; height: 13px; background: var(--red); }
+#language { margin-left: auto; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font: 15px system-ui, "Segoe UI", Roboto, sans-serif; }
 h1, h2, h3 { font-family: "Space Grotesk", sans-serif; line-height: 1.15; margin: 0; text-wrap: balance; }
 h1 { font-size: clamp(32px, 6vw, 52px); margin-top: 48px; }
 h2 { font-size: 26px; margin: 56px 0 16px; }
@@ -40,6 +41,9 @@ a { color: var(--link); }
 #mobile { border-color: var(--red); margin-bottom: 24px; }
 #mobile strong { color: var(--ink); font-size: 20px; }
 [hidden] { display: none !important; }
+/* Space Grotesk has no Cyrillic or Japanese letters: one font for the whole title. */
+:is(:lang(uk), :lang(ru), :lang(ja)) :is(h1, h2, h3) { font-family: system-ui, "Segoe UI", Roboto, sans-serif; }
+:lang(ja) h1 { font-size: clamp(26px, 5vw, 44px); }
 details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; }
 summary { padding: 16px 20px; font-weight: 600; cursor: pointer; }
 ol { margin: 0; padding: 0 20px 18px 44px; }
@@ -53,91 +57,113 @@ footer p { margin-top: 12px; }
 </style>
 </head>
 <body>
-<header>Splitframe</header>
+<header>Splitframe
+  <select id="language" aria-label="Language">
+    <option value="en">English</option>
+    <option value="de">Deutsch</option>
+    <option value="es">Español</option>
+    <option value="fr">Français</option>
+    <option value="pt">Português (Brasil)</option>
+    <option value="ru">Русский</option>
+    <option value="uk">Українська</option>
+    <option value="ja">日本語</option>
+  </select>
+</header>
 <main>
-  <h1>Get Splitframe for your computer</h1>
-  <p class="lead">The Splitframe app on your tablet or phone needs this free program on the computer. Install it once, and your tablet becomes a second monitor.</p>
+  <h1 id="title" data-t="title">Get Splitframe for your computer</h1>
+  <p class="lead" data-t="lead">The Splitframe app on your tablet or phone needs this free program on the computer. Install it once, and your tablet becomes a second monitor.</p>
 
   <div class="card" id="mobile" hidden>
-    <strong>Open this page on your computer</strong>
-    <p>Type <b>daniilique.github.io</b> into its browser<span id="or-send" hidden>, or send yourself the link</span>.</p>
-    <button class="button main" id="share" type="button" hidden>Send the link</button>
+    <strong data-t="open">Open this page on your computer</strong>
+    <p><span data-t="type">Type <b>daniilique.github.io</b> into its browser</span><span id="or-send" data-t="orSend" hidden>, or send yourself the link</span><span data-t="stop">.</span></p>
+    <button class="button main" id="share" type="button" hidden data-t="send">Send the link</button>
   </div>
 
   <div class="cards">
     <section class="card" id="windows">
       <h3>Windows</h3>
-      <span class="tag">Best tested</span>
-      <p>Windows 10 or 11, 64-bit</p>
-      <a class="button" data-file="exe" href="https://github.com/Daniilique/Splitframe/releases/download/v0.17.6/Splitframe-Setup-0.17.6.exe">Download for Windows</a>
+      <span class="tag" data-t="tested">Best tested</span>
+      <p data-t="winNeeds">Windows 10 or 11, 64-bit</p>
+      <a class="button" data-file="exe" href="https://github.com/Daniilique/Splitframe/releases/download/v0.17.6/Splitframe-Setup-0.17.6.exe" data-t="winGet">Download for Windows</a>
     </section>
     <section class="card" id="mac">
       <h3>Mac</h3>
-      <span class="tag">Experimental</span>
-      <p>macOS 13 or newer, Apple chip or Intel</p>
-      <a class="button" data-file="dmg" href="https://github.com/Daniilique/Splitframe/releases/download/v0.17.6/Splitframe-0.17.6.dmg">Download for Mac</a>
+      <span class="tag" data-t="experimental">Experimental</span>
+      <p data-t="macNeeds">macOS 13 or newer, Apple chip or Intel</p>
+      <a class="button" data-file="dmg" href="https://github.com/Daniilique/Splitframe/releases/download/v0.17.6/Splitframe-0.17.6.dmg" data-t="macGet">Download for Mac</a>
     </section>
     <section class="card" id="linux">
       <h3>Linux</h3>
-      <span class="tag">Experimental</span>
-      <p>Ubuntu or Kubuntu, best with KDE Plasma</p>
-      <a class="button" data-file="deb" href="https://github.com/Daniilique/Splitframe/releases/download/v0.17.6/Splitframe-0.17.6.deb">Download for Linux</a>
+      <span class="tag" data-t="experimental">Experimental</span>
+      <p data-t="linuxNeeds">Ubuntu or Kubuntu, best with KDE Plasma</p>
+      <a class="button" data-file="deb" href="https://github.com/Daniilique/Splitframe/releases/download/v0.17.6/Splitframe-0.17.6.deb" data-t="linuxGet">Download for Linux</a>
     </section>
   </div>
-  <p class="version">Version <span id="version">0.17.6</span></p>
+  <p class="version"><span data-t="version">Version</span> <span id="version">0.17.6</span></p>
 
-  <h2>Install it</h2>
+  <h2 data-t="install">Install it</h2>
   <details id="windows-steps">
-    <summary>On Windows</summary>
+    <summary data-t="onWin">On Windows</summary>
     <ol>
-      <li>Open the downloaded file.</li>
-      <li>Windows may say <b>“Windows protected your PC”</b>, because the program isn't signed with a paid certificate. Click <b>More info</b>, then <b>Run anyway</b>.</li>
-      <li>Follow the setup. Splitframe then runs as an icon next to the clock.</li>
+      <li data-t="win1">Open the downloaded file.</li>
+      <li data-t="win2">Windows may say <b>“Windows protected your PC”</b>, because the program isn't signed with a paid certificate. Click <b>More info</b>, then <b>Run anyway</b>.</li>
+      <li data-t="win3">Follow the setup. Splitframe then runs as an icon next to the clock.</li>
     </ol>
   </details>
   <details id="mac-steps">
-    <summary>On a Mac</summary>
+    <summary data-t="onMac">On a Mac</summary>
     <ol>
-      <li>Open the downloaded file and drag <b>Splitframe</b> into <b>Applications</b>.</li>
-      <li>Open Splitframe from Applications. The first time, macOS refuses, because the app isn't registered with Apple. Go to <b>System Settings → Privacy &amp; Security</b>, scroll down to the message about Splitframe and click <b>Open Anyway</b>.</li>
-      <li>Allow <b>Screen Recording</b>, <b>Accessibility</b> and <b>Local network</b> when macOS asks.</li>
-      <li>Quit Splitframe from its icon in the menu bar, and open it again.</li>
+      <li data-t="mac1">Open the downloaded file and drag <b>Splitframe</b> into <b>Applications</b>.</li>
+      <li data-t="mac2">Open Splitframe from Applications. The first time, macOS refuses, because the app isn't registered with Apple. Go to <b>System Settings → Privacy &amp; Security</b>, scroll down to the message about Splitframe and click <b>Open Anyway</b>.</li>
+      <li data-t="mac3">Allow <b>Screen Recording</b>, <b>Accessibility</b> and <b>Local network</b> when macOS asks.</li>
+      <li data-t="mac4">Quit Splitframe from its icon in the menu bar, and open it again.</li>
     </ol>
   </details>
   <details id="linux-steps">
-    <summary>On Linux</summary>
+    <summary data-t="onLinux">On Linux</summary>
     <ol>
-      <li>Open a terminal in the folder with the downloaded file.</li>
-      <li>Run <code>sudo apt install ./Splitframe-*.deb</code></li>
-      <li>Open <b>Splitframe</b> from the applications menu.</li>
-      <li>The first time a tablet connects, allow Splitframe to share a screen and control the computer.</li>
+      <li data-t="linux1">Open a terminal in the folder with the downloaded file.</li>
+      <li data-t="linux2">Run <code>sudo apt install ./Splitframe-*.deb</code></li>
+      <li data-t="linux3">Open <b>Splitframe</b> from the applications menu.</li>
+      <li data-t="linux4">The first time a tablet connects, allow Splitframe to share a screen and control the computer.</li>
     </ol>
   </details>
 
-  <h2>Connect your tablet or phone</h2>
+  <h2 data-t="connect">Connect your tablet or phone</h2>
   <ol class="steps">
-    <li>Connect it to the same Wi-Fi as the computer.</li>
-    <li>Open Splitframe on it. Your computer appears in the list. Tap <b>Connect</b>.</li>
-    <li>Check that both screens show the same code, and click <b>Allow</b> on the computer. You do this only once.</li>
+    <li data-t="con1">Connect it to the same Wi-Fi as the computer.</li>
+    <li data-t="con2">Open Splitframe on it. Your computer appears in the list. Tap <b>Connect</b>.</li>
+    <li data-t="con3">Check that both screens show the same code, and click <b>Allow</b> on the computer. You do this only once.</li>
   </ol>
   <details id="usb">
-    <summary>No Wi-Fi? Use a USB cable</summary>
+    <summary data-t="usb">No Wi-Fi? Use a USB cable</summary>
     <ol>
-      <li>On the tablet or phone, open <b>Settings → About tablet</b> (or <b>About phone</b>) and tap <b>Build number</b> seven times.</li>
-      <li>Go to <b>Settings → Developer options</b>, sometimes under <b>System</b>, and turn on <b>USB debugging</b>.</li>
-      <li>Start Splitframe on the computer, plug the tablet into it, and tap <b>Allow</b> on the tablet.</li>
-      <li>If it doesn't connect by itself, open Splitframe on the tablet and tap <b>USB cable</b>.</li>
+      <li data-t="usb1">On the tablet or phone, open <b>Settings → About tablet</b> (or <b>About phone</b>) and tap <b>Build number</b> seven times.</li>
+      <li data-t="usb2">Go to <b>Settings → Developer options</b>, sometimes under <b>System</b>, and turn on <b>USB debugging</b>.</li>
+      <li data-t="usb3">Start Splitframe on the computer, plug the tablet into it, and tap <b>Allow</b> on the tablet.</li>
+      <li data-t="usb4">If it doesn't connect by itself, open Splitframe on the tablet and tap <b>USB cable</b>.</li>
     </ol>
   </details>
 </main>
 <footer>
-  <a href="https://github.com/Daniilique/Splitframe/issues">Get help</a>
-  <a href="privacy.html">Privacy policy</a>
-  <p>This page has no cookies, ads or analytics. It asks GitHub, which hosts it, for the newest version.</p>
+  <a href="https://github.com/Daniilique/Splitframe/issues" data-t="help">Get help</a>
+  <a href="privacy.html" data-t="privacy">Privacy policy</a>
+  <p data-t="note">This page has no cookies, ads or analytics. It asks GitHub, which hosts it, for the newest version.</p>
 </footer>
+<script src="texts.js"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
+// The language: the one in the address (?lang=de), or the first one of the browser's that's here. Nothing is stored.
+const languages = ["en", ...Object.keys(TEXTS)];
+const language = [new URLSearchParams(location.search).get("lang"), ...(navigator.languages || [])]
+  .map(l => (l || "").slice(0, 2).toLowerCase()).find(l => languages.includes(l)) || "en";
+const texts = TEXTS[language] || {};
+document.documentElement.lang = language === "pt" ? "pt-BR" : language;
+for (const e of document.querySelectorAll("[data-t]")) if (texts[e.dataset.t]) e.innerHTML = texts[e.dataset.t];
+document.title = $("title").textContent;
+$("language").value = language;
+$("language").onchange = () => { location.search = "?lang=" + $("language").value; };
 const agent = navigator.userAgent;
 // iPads say they're Macs, but have a touch screen.
 const mobile = /Android|iPhone|iPad/.test(agent) || (/Mac/.test(agent) && navigator.maxTouchPoints > 1);
@@ -151,7 +177,7 @@ if (mobile) {
   const system = /Windows/.test(agent) ? "windows" : /Mac/.test(agent) ? "mac" : /Linux/.test(agent) ? "linux" : null;
   if (system) {
     $(system).classList.add("yours");
-    $(system).querySelector(".tag").textContent = "Your computer · " + $(system).querySelector(".tag").textContent;
+    $(system).querySelector(".tag").textContent = (texts.yours || "Your computer") + " · " + $(system).querySelector(".tag").textContent;
     $(system + "-steps").open = true;
   }
 }

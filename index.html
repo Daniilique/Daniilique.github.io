@@ -44,6 +44,7 @@ details { background: var(--card); border: 1px solid var(--line); border-radius:
 summary { padding: 16px 20px; font-weight: 600; cursor: pointer; }
 ol { margin: 0; padding: 0 20px 18px 44px; }
 li { margin: 8px 0; }
+#usb { margin-top: 10px; }
 .steps { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 20px 12px 44px; }
 code { background: #26262B; padding: 2px 6px; border-radius: 6px; font-size: 14px; overflow-wrap: anywhere; }
 footer { color: var(--hint); font-size: 14px; padding-top: 48px; padding-bottom: 40px; }
@@ -68,22 +69,22 @@ footer p { margin-top: 12px; }
       <h3>Windows</h3>
       <span class="tag">Best tested</span>
       <p>Windows 10 or 11, 64-bit</p>
-      <a class="button" data-file="exe" href="https://github.com/Daniilique/Splitframe/releases/download/v0.17.4/Splitframe-Setup-0.17.4.exe">Download for Windows</a>
+      <a class="button" data-file="exe" href="https://github.com/Daniilique/Splitframe/releases/download/v0.17.6/Splitframe-Setup-0.17.6.exe">Download for Windows</a>
     </section>
     <section class="card" id="mac">
       <h3>Mac</h3>
       <span class="tag">Experimental</span>
       <p>macOS 13 or newer, Apple chip or Intel</p>
-      <a class="button" data-file="dmg" href="https://github.com/Daniilique/Splitframe/releases/download/v0.17.4/Splitframe-0.17.4.dmg">Download for Mac</a>
+      <a class="button" data-file="dmg" href="https://github.com/Daniilique/Splitframe/releases/download/v0.17.6/Splitframe-0.17.6.dmg">Download for Mac</a>
     </section>
     <section class="card" id="linux">
       <h3>Linux</h3>
       <span class="tag">Experimental</span>
       <p>Ubuntu or Kubuntu, best with KDE Plasma</p>
-      <a class="button" data-file="deb" href="https://github.com/Daniilique/Splitframe/releases/download/v0.17.4/Splitframe-0.17.4.deb">Download for Linux</a>
+      <a class="button" data-file="deb" href="https://github.com/Daniilique/Splitframe/releases/download/v0.17.6/Splitframe-0.17.6.deb">Download for Linux</a>
     </section>
   </div>
-  <p class="version">Version <span id="version">0.17.4</span></p>
+  <p class="version">Version <span id="version">0.17.6</span></p>
 
   <h2>Install it</h2>
   <details id="windows-steps">
@@ -119,12 +120,19 @@ footer p { margin-top: 12px; }
     <li>Open Splitframe on it. Your computer appears in the list. Tap <b>Connect</b>.</li>
     <li>Check that both screens show the same code, and click <b>Allow</b> on the computer. You do this only once.</li>
   </ol>
-  <p class="version">No Wi-Fi? <a href="https://github.com/Daniilique/Splitframe#2-on-the-tablet">Connect with a USB cable</a> instead.</p>
+  <details id="usb">
+    <summary>No Wi-Fi? Use a USB cable</summary>
+    <ol>
+      <li>On the tablet or phone, open <b>Settings → About tablet</b> (or <b>About phone</b>) and tap <b>Build number</b> seven times.</li>
+      <li>Go to <b>Settings → Developer options</b>, sometimes under <b>System</b>, and turn on <b>USB debugging</b>.</li>
+      <li>Start Splitframe on the computer, plug the tablet into it, and tap <b>Allow</b> on the tablet.</li>
+      <li>If it doesn't connect by itself, open Splitframe on the tablet and tap <b>USB cable</b>.</li>
+    </ol>
+  </details>
 </main>
 <footer>
   <a href="https://github.com/Daniilique/Splitframe/issues">Get help</a>
   <a href="https://github.com/Daniilique/Splitframe/blob/main/PRIVACY.md">Privacy policy</a>
-  <a href="https://github.com/Daniilique/Splitframe">Source code</a>
   <p>This page has no cookies, ads or analytics. It asks GitHub, which hosts it, for the newest version.</p>
 </footer>
 <script>

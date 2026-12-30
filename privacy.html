@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="What Splitframe does with your data: nothing leaves your computer and your tablet.">
+<title>Splitframe privacy policy</title>
+<link rel="icon" href="logo.svg">
+<style>
+@font-face { font-family: "Space Grotesk"; src: url("SpaceGrotesk.ttf"); font-weight: 300 700; font-display: swap; }
+:root { --bg: #0E0E10; --ink: #F4F4F5; --text: #D4D4D8; --hint: #A1A1AA; --card: #18181B; --line: #26262B; --red: #D7182A; --link: #FF6B6B; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 system-ui, "Segoe UI", Roboto, sans-serif; }
+header, main, footer { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 24px; }
+header a { color: var(--ink); font: 600 18px "Space Grotesk", system-ui, sans-serif; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+header a::before { content: ""; width: 13px; height: 13px; background: var(--red); }
+h1, h2 { color: var(--ink); font-family: "Space Grotesk", system-ui, sans-serif; line-height: 1.2; }
+h1 { font-size: clamp(30px, 6vw, 42px); margin: 44px 0 8px; }
+h2 { font-size: 23px; margin: 44px 0 10px; }
+b { color: var(--ink); }
+a { color: var(--link); }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.date { color: var(--hint); font-size: 14px; margin: 0 0 28px; }
+.short { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 6px 22px; }
+ul { padding-left: 22px; }
+li { margin: 8px 0; }
+code { background: var(--line); padding: 2px 6px; border-radius: 6px; font-size: 14px; overflow-wrap: anywhere; }
+footer { padding-top: 40px; padding-bottom: 40px; font-size: 14px; }
+</style>
+</head>
+<body>
+<header><a href="./">Splitframe</a></header>
+<main>
+<h1>Privacy policy</h1>
+<p class="date">Last updated: December 30, 2026</p>
+
+<p>Splitframe is a program for a PC or Mac and an Android app that together turn an Android tablet or phone into a second monitor for that computer. It's made by Daniilique, a single developer, as a personal project.</p>
+
+<div class="short">
+<p><b>Splitframe doesn't collect, send or sell any personal data.</b> It has no accounts, no ads, no analytics and no crash reporting, and it never contacts the developer or any online service. The one exception is the app from Google Play, which asks Google Play about its price and whether you've bought it (see <a href="#buying">Buying the app</a>).</p>
+<p>Everything it does stays between your own PC and your own tablet, over your own network or a USB cable. The developer never receives any of it.</p>
+</div>
+
+<p>This policy covers the Android app, both from Google Play and from your PC or the project's own downloads (called "the direct version" below), and the program on the computer, called "the PC" below: on Windows or, as an experiment, Linux or a Mac.</p>
+
+<h2>What travels between the PC and the tablet</h2>
+<p>Only while the two are connected, and only between them:</p>
+<ul>
+<li><b>From the PC to the tablet:</b> the picture of the streamed monitor, the PC's sound (if <i>Play the PC's sound</i> is on), the PC's name, and text you copy on the PC (if <i>Share copied text</i> is on). The PC can also hand out the direct version of the app, at <code>http://&lt;PC&gt;:8790/</code> and over USB.</li>
+<li><b>From the tablet to the PC:</b>
+<ul>
+<li>the tablet's maker and model name, screen size and density, and your stream settings;</li>
+<li>your touches, stylus movements and typing, so the PC can act on them;</li>
+<li>text you copy on the tablet, if <i>Share copied text</i> is on (text that an app marks as sensitive, such as a password, isn't shared);</li>
+<li>small timing messages, used for the stats overlay.</li>
+</ul></li>
+</ul>
+<p>All of it is encrypted (TLS), and the PC streams only to tablets it has paired with. Two things aren't encrypted: discovery (the tablet's search for PCs on your network, and each PC's name in reply), and the app download from the PC.</p>
+<p>The direct version can update itself from the PC over Wi-Fi; it installs an update only if it's signed by the same developer key. The app from Google Play doesn't do that: Google Play updates it.</p>
+
+<h2 id="buying">Buying the app (Google Play only)</h2>
+<p>The app from Google Play is free to try for 7 days, and then needs a one-time purchase. The direct version has none of this.</p>
+<ul>
+<li>Google Play handles the payment, under Google's privacy policy. Splitframe never sees your card or other payment details.</li>
+<li>The app asks the Google Play app on the tablet for the price and for your purchase of Splitframe. What it gets back stays on the tablet.</li>
+<li>Google tells the developer about each order, as it does for every app: for example the order number, the country and the amount, to handle refunds and taxes.</li>
+<li>Google's payment library, which is part of this app, can also send Google logs about how it's used. Splitframe turns that off.</li>
+</ul>
+
+<h2>What is stored</h2>
+<ul>
+<li><b>On the tablet:</b> your app settings, the address of the PC you last connected to, a random ID for the tablet, a secret for each PC it has paired with, and the time of the last clip it shared (not its text). The app from Google Play also stores when your trial started and whether you've bought the app. They stay on the tablet and aren't included in Google's cloud backups (moving to a new tablet with a cable or direct transfer may still copy them). Uninstalling the app deletes them.</li>
+<li><b>On a Windows PC:</b>
+<ul>
+<li>the virtual monitor's settings, including the resolutions your tablets used, in <code>C:\VirtualDisplayDriver</code>;</li>
+<li>a record of what the setup did, in <code>C:\Program Files\Splitframe\setup.log</code>;</li>
+<li>a log of what Splitframe did, in <code>%LOCALAPPDATA%\Splitframe\Splitframe.log</code> (and the previous run's, in <code>Splitframe.old.log</code>). It includes the PC's network addresses and the name, network address and screen size of each tablet that connected. Each start replaces the older log, and only you (and the PC's administrators) can read it;</li>
+<li>your options, if you set any, in <code>%LOCALAPPDATA%\Splitframe\options.txt</code>;</li>
+<li>the PC's encryption key, in <code>%LOCALAPPDATA%\Splitframe\identity</code>, and the paired tablets (each one's name, random ID, a hash of its secret, and when it last connected), in <code>%LOCALAPPDATA%\Splitframe\pairings.json</code>.</li>
+</ul></li>
+<li><b>On a Linux PC:</b> the log, options, encryption key and paired tablets are in <code>~/.local/share/splitframe</code>. That folder also has the desktop's permission to share a virtual screen, so it doesn't ask each time, and the address of the status page.</li>
+<li><b>On a Mac:</b> the log, options, encryption key and paired tablets are in <code>~/Library/Application Support/Splitframe</code>.</li>
+</ul>
+<p>The log doesn't record what you type or touch, what you copy, or what's on the screen. Uninstalling Splitframe from the PC removes the program; you can delete the folders above to remove everything else.</p>
+
+<h2>Permissions the Android app uses</h2>
+<ul>
+<li><b>Network access</b>, to find your PC and connect to it. The app connects only to PCs on your own network, or to your PC over USB.</li>
+<li><b>Keep the Wi-Fi awake</b> and <b>keep the screen on</b>, so the stream doesn't stutter or turn off while you use it.</li>
+<li><b>Google Play purchases</b> (the Google Play version only), to buy the app.</li>
+<li><b>Install apps</b> (the direct version only), to install updates it downloads from your PC.</li>
+</ul>
+<p>The app doesn't use your location, contacts, camera, microphone, files or accounts.</p>
+
+<h2>Other software and services</h2>
+<ul>
+<li>The Windows setup includes Python, FFmpeg, adb and the Virtual Display Driver. They run only on your PC, and Splitframe doesn't make them contact the internet.</li>
+<li>The app's button for the download page opens this website in your browser, only when you tap it. The website and the downloads are hosted by GitHub, which sees your internet address, as with any website. GitHub's privacy policy covers that. This website has no cookies, ads or analytics.</li>
+<li>The QR code on the PC's status page is a link to the app's download. Scanning it makes the tablet download the app from its host (GitHub or Google Play), which sees the tablet's internet address. Splitframe itself sends them nothing.</li>
+<li>Installing Splitframe from Google Play is covered by Google's privacy policy.</li>
+</ul>
+
+<h2>Children</h2>
+<p>Splitframe isn't directed at children, and it collects no data from anyone.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the new version is published on this page with a new date at the top.</p>
+
+<h2>Contact</h2>
+<p>For questions about this policy, <a href="https://github.com/Daniilique/Splitframe/issues">open an issue</a>.</p>
+</main>
+<footer><a href="./">Get Splitframe for your computer</a></footer>
+</body>
+</html>

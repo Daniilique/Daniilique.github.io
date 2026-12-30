@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Splitframe for your computer</title>
+<meta name="description" content="Free download for Windows, Mac and Linux. Splitframe turns your Android tablet or phone into a second monitor.">
+<meta name="theme-color" content="#0E0E10">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Space Grotesk"; src: url("SpaceGrotesk.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
+:root { color-scheme: dark; --bg: #0E0E10; --card: #18181B; --line: #2C2C32; --ink: #F4F4F5; --hint: #A1A1AA; --red: #D7182A; --red-dark: #B01423; --link: #FF6B6B; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, "Segoe UI", Roboto, sans-serif; }
+main, header, footer { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+header { display: flex; align-items: center; gap: 10px; padding-top: 24px; font: 600 18px "Space Grotesk", sans-serif; }
+header::before { content: ""; width: 13px; height: 13px; background: var(--red); }
+h1, h2, h3 { font-family: "Space Grotesk", sans-serif; line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(32px, 6vw, 52px); margin-top: 48px; }
+h2 { font-size: 26px; margin: 56px 0 16px; }
+h3 { font-size: 22px; }
+p { margin: 0; }
+.lead { color: var(--hint); font-size: 18px; margin: 14px 0 32px; max-width: 60ch; }
+a { color: var(--link); }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 6px; }
+.card.yours { border-color: var(--red); order: -1; }
+.card p { color: var(--hint); font-size: 15px; }
+.tag { font-size: 13px; color: var(--hint); min-height: 20px; }
+.yours .tag { color: var(--link); }
+.button { display: block; width: 100%; margin-top: auto; padding: 14px 18px; border: 0; border-radius: 12px; background: #2A2A30; color: #fff; font: 600 16px system-ui, "Segoe UI", Roboto, sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
+.cards .card p { margin-bottom: 18px; }
+#share { margin-top: 12px; }
+#mobile b { color: var(--ink); }
+.button:hover { background: #3A3A42; }
+.yours .button, .button.main { background: var(--red); }
+.yours .button:hover, .button.main:hover { background: var(--red-dark); }
+.version { color: var(--hint); font-size: 14px; margin-top: 14px; }
+#mobile { border-color: var(--red); margin-bottom: 24px; }
+#mobile strong { color: var(--ink); font-size: 20px; }
+[hidden] { display: none !important; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; }
+summary { padding: 16px 20px; font-weight: 600; cursor: pointer; }
+ol { margin: 0; padding: 0 20px 18px 44px; }
+li { margin: 8px 0; }
+.steps { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 20px 12px 44px; }
+code { background: #26262B; padding: 2px 6px; border-radius: 6px; font-size: 14px; overflow-wrap: anywhere; }
+footer { color: var(--hint); font-size: 14px; padding-top: 48px; padding-bottom: 40px; }
+footer a { margin-right: 18px; }
+footer p { margin-top: 12px; }
+</style>
+</head>
+<body>
+<header>Splitframe</header>
+<main>
+  <h1>Get Splitframe for your computer</h1>
+  <p class="lead">The Splitframe app on your tablet or phone needs this free program on the computer. Install it once, and your tablet becomes a second monitor.</p>
+
+  <div class="card" id="mobile" hidden>
+    <strong>Open this page on your computer</strong>
+    <p>Type <b>daniilique.github.io</b> into its browser<span id="or-send" hidden>, or send yourself the link</span>.</p>
+    <button class="button main" id="share" type="button" hidden>Send the link</button>
+  </div>
+
+  <div class="cards">
+    <section class="card" id="windows">
+      <h3>Windows</h3>
+      <span class="tag">Best tested</span>
+      <p>Windows 10 or 11, 64-bit</p>
+      <a class="button" data-file="exe" href="https://github.com/Daniilique/Splitframe/releases/download/v0.17.4/Splitframe-Setup-0.17.4.exe">Download for Windows</a>
+    </section>
+    <section class="card" id="mac">
+      <h3>Mac</h3>
+      <span class="tag">Experimental</span>
+      <p>macOS 13 or newer, Apple chip or Intel</p>
+      <a class="button" data-file="dmg" href="https://github.com/Daniilique/Splitframe/releases/download/v0.17.4/Splitframe-0.17.4.dmg">Download for Mac</a>
+    </section>
+    <section class="card" id="linux">
+      <h3>Linux</h3>
+      <span class="tag">Experimental</span>
+      <p>Ubuntu or Kubuntu, best with KDE Plasma</p>
+      <a class="button" data-file="deb" href="https://github.com/Daniilique/Splitframe/releases/download/v0.17.4/Splitframe-0.17.4.deb">Download for Linux</a>
+    </section>
+  </div>
+  <p class="version">Version <span id="version">0.17.4</span></p>
+
+  <h2>Install it</h2>
+  <details id="windows-steps">
+    <summary>On Windows</summary>
+    <ol>
+      <li>Open the downloaded file.</li>
+      <li>Windows may say <b>“Windows protected your PC”</b>, because the program isn't signed with a paid certificate. Click <b>More info</b>, then <b>Run anyway</b>.</li>
+      <li>Follow the setup. Splitframe then runs as an icon next to the clock.</li>
+    </ol>
+  </details>
+  <details id="mac-steps">
+    <summary>On a Mac</summary>
+    <ol>
+      <li>Open the downloaded file and drag <b>Splitframe</b> into <b>Applications</b>.</li>
+      <li>Open Splitframe from Applications. The first time, macOS refuses, because the app isn't registered with Apple. Go to <b>System Settings → Privacy &amp; Security</b>, scroll down to the message about Splitframe and click <b>Open Anyway</b>.</li>
+      <li>Allow <b>Screen Recording</b>, <b>Accessibility</b> and <b>Local network</b> when macOS asks.</li>
+      <li>Quit Splitframe from its icon in the menu bar, and open it again.</li>
+    </ol>
+  </details>
+  <details id="linux-steps">
+    <summary>On Linux</summary>
+    <ol>
+      <li>Open a terminal in the folder with the downloaded file.</li>
+      <li>Run <code>sudo apt install ./Splitframe-*.deb</code></li>
+      <li>Open <b>Splitframe</b> from the applications menu.</li>
+      <li>The first time a tablet connects, allow Splitframe to share a screen and control the computer.</li>
+    </ol>
+  </details>
+
+  <h2>Connect your tablet or phone</h2>
+  <ol class="steps">
+    <li>Connect it to the same Wi-Fi as the computer.</li>
+    <li>Open Splitframe on it. Your computer appears in the list. Tap <b>Connect</b>.</li>
+    <li>Check that both screens show the same code, and click <b>Allow</b> on the computer. You do this only once.</li>
+  </ol>
+  <p class="version">No Wi-Fi? <a href="https://github.com/Daniilique/Splitframe#2-on-the-tablet">Connect with a USB cable</a> instead.</p>
+</main>
+<footer>
+  <a href="https://github.com/Daniilique/Splitframe/issues">Get help</a>
+  <a href="https://github.com/Daniilique/Splitframe/blob/main/PRIVACY.md">Privacy policy</a>
+  <a href="https://github.com/Daniilique/Splitframe">Source code</a>
+  <p>This page has no cookies, ads or analytics. It asks GitHub, which hosts it, for the newest version.</p>
+</footer>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const agent = navigator.userAgent;
+// iPads say they're Macs, but have a touch screen.
+const mobile = /Android|iPhone|iPad/.test(agent) || (/Mac/.test(agent) && navigator.maxTouchPoints > 1);
+if (mobile) {
+  $("mobile").hidden = false;
+  if (navigator.share) {
+    $("share").hidden = $("or-send").hidden = false;
+    $("share").onclick = () => navigator.share({ title: document.title, url: "https://daniilique.github.io/" }).catch(() => {});
+  }
+} else {
+  const system = /Windows/.test(agent) ? "windows" : /Mac/.test(agent) ? "mac" : /Linux/.test(agent) ? "linux" : null;
+  if (system) {
+    $(system).classList.add("yours");
+    $(system).querySelector(".tag").textContent = "Your computer · " + $(system).querySelector(".tag").textContent;
+    $(system + "-steps").open = true;
+  }
+}
+// The links above work as they are; this moves them to the newest version.
+fetch("https://api.github.com/repos/Daniilique/Splitframe/releases/latest")
+  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(release => {
+    const links = [...document.querySelectorAll("[data-file]")].map(link =>
+      [link, release.assets.find(a => a.name.endsWith("." + link.dataset.file))]);
+    if (links.some(([, asset]) => !asset)) return;
+    for (const [link, asset] of links) link.href = asset.browser_download_url;
+    $("version").textContent = release.tag_name.replace(/^v/, "");
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>

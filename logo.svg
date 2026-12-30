@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <!-- Splitframe's app icon: a PC monitor with a tablet beside it (from the Android adaptive icon) -->
+  <rect width="108" height="108" fill="#0A0A0A"/>
+  <g transform="translate(-21.6,-23.8) scale(1.4)">
+    <path fill="#FFFFFF" d="M25,36h44v30H25z"/>
+    <path fill="#D7182A" d="M28,39h38v24H28z"/>
+    <path fill="#FFFFFF" d="M44,66h6v5h-6zM36,71h22v3H36z"/>
+    <path fill="#0A0A0A" d="M63,46h22v30H63z"/>
+    <path fill="#FFFFFF" d="M65,48h18v26H65z"/>
+    <path fill="#0A0A0A" d="M67,50h14v22H67z"/>
+    <path fill="#D7182A" d="M76,50h5L72,72h-5z"/>
+  </g>
+</svg>

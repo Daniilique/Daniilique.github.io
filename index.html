@@ -8,15 +8,15 @@
 <meta name="theme-color" content="#0E0E10">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <style>
-@font-face { font-family: "Space Grotesk"; src: url("SpaceGrotesk.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
-:root { color-scheme: dark; --bg: #0E0E10; --card: #18181B; --line: #2C2C32; --ink: #F4F4F5; --hint: #A1A1AA; --red: #D7182A; --red-dark: #B01423; --link: #FF6B6B; }
+@font-face { font-family: "Public Sans"; src: url("PublicSans.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+:root { color-scheme: dark; --font: "Public Sans", system-ui, "Segoe UI", Roboto, sans-serif; --bg: #0E0E10; --card: #18181B; --line: #2C2C32; --ink: #F4F4F5; --hint: #A1A1AA; --red: #D7182A; --red-dark: #B01423; --link: #FF6B6B; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, "Segoe UI", Roboto, sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font); }
 main, header, footer { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-header { display: flex; align-items: center; gap: 10px; padding-top: 24px; font: 600 18px "Space Grotesk", sans-serif; }
+header { display: flex; align-items: center; gap: 10px; padding-top: 24px; font: 600 18px "Public Sans", system-ui, "Segoe UI", Roboto, sans-serif; }
 header::before { content: ""; width: 13px; height: 13px; background: var(--red); }
-#language { margin-left: auto; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font: 15px system-ui, "Segoe UI", Roboto, sans-serif; }
-h1, h2, h3 { font-family: "Space Grotesk", sans-serif; line-height: 1.15; margin: 0; text-wrap: balance; }
+#language { margin-left: auto; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font: 15px var(--font); }
+h1, h2, h3 { font-family: var(--font); line-height: 1.15; margin: 0; text-wrap: balance; }
 h1 { font-size: clamp(32px, 6vw, 52px); margin-top: 48px; }
 h2 { font-size: 26px; margin: 56px 0 16px; }
 h3 { font-size: 22px; }
@@ -30,7 +30,7 @@ a { color: var(--link); }
 .card p { color: var(--hint); font-size: 15px; }
 .tag { font-size: 13px; color: var(--hint); min-height: 20px; }
 .yours .tag { color: var(--link); }
-.button { display: block; width: 100%; margin-top: auto; padding: 14px 18px; border: 0; border-radius: 12px; background: #2A2A30; color: #fff; font: 600 16px system-ui, "Segoe UI", Roboto, sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
+.button { display: block; width: 100%; margin-top: auto; padding: 14px 18px; border: 0; border-radius: 12px; background: #2A2A30; color: #fff; font: 600 16px var(--font); text-align: center; text-decoration: none; cursor: pointer; }
 .cards .card p { margin-bottom: 18px; }
 #share { margin-top: 12px; }
 #mobile b { color: var(--ink); }
@@ -41,8 +41,8 @@ a { color: var(--link); }
 #mobile { border-color: var(--red); margin-bottom: 24px; }
 #mobile strong { color: var(--ink); font-size: 20px; }
 [hidden] { display: none !important; }
-/* Space Grotesk has no Cyrillic or Japanese letters: one font for the whole title. */
-:is(:lang(uk), :lang(ru), :lang(ja)) :is(h1, h2, h3) { font-family: system-ui, "Segoe UI", Roboto, sans-serif; }
+/* Public Sans has no Cyrillic or Japanese letters: one font for the whole page, except the name at the top. */
+:is(:lang(uk), :lang(ru), :lang(ja)) { --font: system-ui, "Segoe UI", Roboto, sans-serif; }
 :lang(ja) h1 { font-size: clamp(26px, 5vw, 44px); }
 details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; }
 summary { padding: 16px 20px; font-weight: 600; cursor: pointer; }

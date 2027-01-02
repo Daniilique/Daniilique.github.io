@@ -48,6 +48,7 @@ details { background: var(--card); border: 1px solid var(--line); border-radius:
 summary { padding: 16px 20px; font-weight: 600; cursor: pointer; }
 ol { margin: 0; padding: 0 20px 18px 44px; }
 li { margin: 8px 0; }
+details .other { padding: 0 20px 18px; }
 #usb { margin-top: 10px; }
 .steps { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 20px 12px 44px; }
 code { background: #26262B; padding: 2px 6px; border-radius: 6px; font-size: 14px; overflow-wrap: anywhere; }
@@ -109,6 +110,7 @@ footer p { margin-top: 12px; }
       <li data-t="win2">Windows may say <b>“Windows protected your PC”</b>, because the program isn't signed with a paid certificate. Click <b>More info</b>, then <b>Run anyway</b>.</li>
       <li data-t="win3">Follow the setup. Splitframe then runs as an icon next to the clock.</li>
     </ol>
+    <p class="other" data-t="winCommand">Or install it with one command: open <b>Terminal</b> and run <code>winget install Daniilique.Splitframe</code></p>
   </details>
   <details id="mac-steps">
     <summary data-t="onMac">On a Mac</summary>
